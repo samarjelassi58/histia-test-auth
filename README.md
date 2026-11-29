@@ -43,6 +43,8 @@ English and French content is declared in `*.content.ts` files next to the pages
 | Path | What it is |
 |---|---|
 | `/en`, `/fr` | Start page in English or French: preview of the provided building blocks. |
+| `/en/login`, `/fr/login` | Sign-in and sign-up form. |
+| `/en/connected`, `/fr/connected` | Protected page with sign-out. |
 | `/en/code`, `/fr/code` | Helper page: codes, recovery codes and reset links of every account (see above). |
 | `/en/company-preview`, `/fr/company-preview` | Temporary preview of company cards using data from the companies endpoint. |
 | `/en/background-preview`, `/fr/background-preview` | Temporary preview of the shared authentication background and its company cards. |
@@ -51,7 +53,7 @@ English and French content is declared in `*.content.ts` files next to the pages
 
 The companies endpoint returns three Doctolib examples with different statuses. The background reuses them in the eight Figma positions; these examples are not claims about the real company.
 
-No other page exists yet: sign-in, sign-up, verification and password-reset pages are yours to create, at the paths you choose.
+Sign-up uses the email address as the required technical name. Two-step verification and password reset are not implemented yet; accounts requiring a second step cannot currently complete sign-in.
 
 | Method | Path | Action |
 |---|---|---|
