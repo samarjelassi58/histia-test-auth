@@ -4,15 +4,7 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { useIntlayer } from "next-intlayer";
 import { useState } from "react";
 import { CompanyCard } from "@/components/company/company-card";
-import type { Company } from "@/components/company/company";
-
-async function fetchCompanies(): Promise<Company[]> {
-  const response = await fetch("/api/companies");
-  if (!response.ok) {
-    throw new Error(`Failed to load companies: ${response.status}`);
-  }
-  return response.json();
-}
+import { fetchCompanies } from "@/components/company/fetch-companies";
 
 function PreviewContent({ locale }: { locale: "fr" | "en" }) {
   const content = useIntlayer("company-preview", locale);

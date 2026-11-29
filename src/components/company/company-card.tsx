@@ -51,14 +51,14 @@ export function CompanyCard({ company, locale }: Props) {
             <h2 className="truncate text-[20px] leading-[24px] font-bold tracking-normal">{company.name}</h2>
           </div>
           {badge && (
-            <span className={`rounded-xs bg-[#d46b75]/10 px-2 py-1 text-xs leading-[16px] ${company.status === CompanyStatus.ACQUIRED ? "text-[#d46b75]" : "text-[#e75261]"}`}>
+            <span className={`rounded-xs px-2 py-1 text-xs leading-[16px] font-medium tracking-normal ${company.status === CompanyStatus.ACQUIRED ? "bg-[#ffc20a]/10 text-[#ffc20a]" : "bg-[#d46b75]/10 text-[#e75261]"}`}>
               {badge}
             </span>
           )}
         </div>
         <p className="max-w-[378px] text-[13px] leading-[18px] font-normal tracking-normal">{company.description[locale]}</p>
       </div>
-      <div className="relative flex flex-wrap gap-x-6 [&>div]:py-0">
+      <div className="relative flex flex-wrap gap-x-[26px] [&>div]:py-0">
         {company.sectors.map((sector) => (
           <SectorTag key={sector} sector={sector} label={content.sectors[sector].value} isMonochrome className="[&_p]:leading-[16px]" />
         ))}
