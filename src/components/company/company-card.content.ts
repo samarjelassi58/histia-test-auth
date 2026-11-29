@@ -2,7 +2,7 @@ import { t, type Dictionary } from "intlayer";
 import type { Sector } from "@/components/sectors/sectors";
 
 const sectors = {
-  ARTIFICIAL_INTELLIGENCE: t({ fr: "Intelligence artificielle", en: "Artificial intelligence" }),
+  ARTIFICIAL_INTELLIGENCE: t({ fr: "IA", en: "AI" }),
   ECOLOGY: t({ fr: "Écologie", en: "Ecology" }),
   FINANCE: t({ fr: "Finance", en: "Finance" }),
   SOFTWARE: t({ fr: "Logiciel", en: "Software" }),

@@ -22,12 +22,16 @@ function PreviewContent({ locale }: { locale: "fr" | "en" }) {
   });
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-[36rem] flex-col justify-center gap-6 p-8">
-      <h1 className="text-m font-semibold">{content.title}</h1>
-      {isPending && <p role="status">{content.loading}</p>}
-      {isError && <p role="alert">{content.error}</p>}
-      {data && data.length === 0 && <p>{content.empty}</p>}
-      {data && data.length > 0 && <CompanyCard company={data[0]} locale={locale} />}
+    <main className="min-h-screen bg-[#1c1835]">
+      <div className="mx-auto flex min-h-screen w-full max-w-[616px] flex-col justify-center gap-6 p-8">
+        <h1 className="text-m font-semibold">{content.title}</h1>
+        {isPending && <p role="status">{content.loading}</p>}
+        {isError && <p role="alert">{content.error}</p>}
+        {data && data.length === 0 && <p>{content.empty}</p>}
+        {data?.map((company) => (
+          <CompanyCard key={company.id} company={company} locale={locale} />
+        ))}
+      </div>
     </main>
   );
 }

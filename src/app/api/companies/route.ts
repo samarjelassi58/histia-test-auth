@@ -1,45 +1,20 @@
 import { CompanyStatus } from "@/components/company/company-status";
 import type { Company } from "@/components/company/company";
+import doctolibLogo from "@/components/company/doctolib.png";
+import doctolibBackgroundLogo from "@/components/company/doctolib-background.png";
 
 const companies = [
   {
-    id: "nova-sante",
-    name: "Nova Santé",
+    id: "doctolib",
+    name: "Doctolib",
+    logo: doctolibLogo.src,
+    backgroundLogo: doctolibBackgroundLogo.src,
+    logoBackgroundColor: "#1379cd",
     description: {
-      fr: "Une plateforme qui facilite les rendez-vous de santé.",
-      en: "A platform that makes healthcare appointments easier.",
+      fr: "Plateforme numérique facilitant la prise de rendez-vous médicaux et la gestion des consultations",
+      en: "Digital platform that facilitates booking medical appointments and managing consultations",
     },
-    sectors: ["HEALTHCARE", "SOFTWARE"],
-    status: CompanyStatus.ACTIVE,
-  },
-  {
-    id: "verde-energie",
-    name: "Verde Énergie",
-    description: {
-      fr: "Des solutions pour accompagner la transition énergétique.",
-      en: "Solutions supporting the energy transition.",
-    },
-    sectors: ["ENERGY", "ECOLOGY"],
-    status: CompanyStatus.ACTIVE,
-  },
-  {
-    id: "orbite-studio",
-    name: "Orbite Studio",
-    description: {
-      fr: "Des outils numériques pour les projets spatiaux.",
-      en: "Digital tools for space projects.",
-    },
-    sectors: ["SPACE", "SOFTWARE"],
-    status: CompanyStatus.ACQUIRED,
-  },
-  {
-    id: "atelier-lys",
-    name: "Atelier Lys",
-    description: {
-      fr: "Un atelier créatif dédié aux projets culturels.",
-      en: "A creative studio dedicated to cultural projects.",
-    },
-    sectors: ["CULTURE", "SERVICES"],
+    sectors: ["HEALTHCARE", "SOFTWARE", "ARTIFICIAL_INTELLIGENCE"],
     status: CompanyStatus.CLOSED,
   },
 ] satisfies Company[];
