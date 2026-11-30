@@ -19,6 +19,23 @@ bun run dev
 
 `bun run db:seed` puts the test accounts back in their initial state at any time.
 
+## Browser tests
+
+The Playwright suite covers sign-in, sign-up and two-step verification. It requires the local PostgreSQL database and application to be running with the same `.env` configuration:
+
+```bash
+bunx playwright install chromium
+bun run dev                 # in one terminal
+bun run test:e2e            # in another terminal
+bun run test:e2e:report     # open the HTML report
+```
+
+Start the database with `bun run db:up` if needed; the initial database setup must already have been completed. Tests create unique temporary accounts and remove their own data afterward. They refuse a non-local `DATABASE_URL`; never run them against a production database. The tests use the real local API. To avoid waiting for expiration, they adjust only temporary test records in the database; the resend test waits the actual 30 seconds.
+
+Each test attaches a screenshot of its final browser state to the HTML report, including successful tests. The resend test also captures the expected error before continuing to a successful sign-in. Traces are retained only when a test fails.
+
+Playwright reports, screenshots and traces are ignored by Git and can contain test credentials or codes. Keep them private.
+
 ## What is provided
 
 | File | Role |

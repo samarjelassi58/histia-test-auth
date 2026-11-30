@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test:e2e": "bun --bun run playwright test",
+    "test:e2e:report": "playwright show-report",
     "db:up": "docker compose up -d",
     "db:migrate": "bun --bun run prisma migrate deploy",
     "db:seed": "bun prisma/seed.ts",
@@ -33,6 +35,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

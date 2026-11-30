@@ -161,7 +161,7 @@ export function useMfaChallenge({ locale, state, onChange, onExit }: {
       if (result.error) {
         if (result.error.code === "INVALID_TWO_FACTOR_COOKIE") onExit(true);
         else if (result.error.status === 429) setError(retryAfter && /^\d+$/.test(retryAfter) ? content.rateLimited.value.replace("{seconds}", retryAfter) : content.rateLimitedGeneric.value);
-        else if (result.error.code === "INVALID_CODE" || result.error.code === "INVALID_BACKUP_CODE") {
+        else if (result.error.code === "INVALID_CODE" || result.error.code === "INVALID_BACKUP_CODE" || result.error.code === "OTP_HAS_EXPIRED") {
           setError(content.mfaInvalid.value);
           if (state.method !== "recovery") setDigits(Array<string>(6).fill(""));
         }

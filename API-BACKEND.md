@@ -117,7 +117,7 @@ const { data, error } = await authClient.twoFactor.verifyOtp({
 });
 ```
 
-Un code erroné ou expiré peut produire `INVALID_CODE`. Après succès, la session est créée.
+Un code erroné peut produire `INVALID_CODE` ; un code expiré peut produire `OTP_HAS_EXPIRED`. Après succès, la session est créée.
 
 ### Code de récupération
 
@@ -223,7 +223,8 @@ Les trois exemples actuels ont respectivement les statuts `CLOSED`, `ACTIVE` et 
 |---|---:|---|
 | Identifiants incorrects | 401 | `INVALID_EMAIL_OR_PASSWORD` |
 | Adresse déjà utilisée | 422 | `USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL` |
-| Code MFA incorrect ou expiré | 401 | `INVALID_CODE` |
+| Code MFA incorrect | 401 | `INVALID_CODE` |
+| Code courriel expiré ou introuvable | 400 | `OTP_HAS_EXPIRED` |
 | Code de récupération incorrect | Selon la réponse | `INVALID_BACKUP_CODE` |
 | Tentative MFA expirée ou cookie invalide | 401 | `INVALID_TWO_FACTOR_COOKIE` |
 | Jeton de réinitialisation invalide | 400 | `INVALID_TOKEN` |
