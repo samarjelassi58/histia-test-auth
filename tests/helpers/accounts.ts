@@ -15,6 +15,8 @@ type Accounts = {
   captureChallenge: (account: Account) => Promise<void>;
   totp: (account: Account) => Promise<string>;
   emailCode: (account: Account) => Promise<string | undefined>;
+  resetLink: (account: Account) => Promise<string | undefined>;
+  expireResetLink: (account: Account) => Promise<void>;
   expireEmailCode: (account: Account) => Promise<void>;
   expireChallenge: (account: Account) => Promise<void>;
 };
@@ -83,6 +85,20 @@ export const test = base.extend<{ accounts: Accounts }>({
           orderBy: { createdAt: "desc" },
         });
         return mail?.content;
+      },
+      resetLink: async (account) => {
+        const mail = await prisma.devMail.findFirst({
+          where: { to: account.email, kind: "PASSWORD_RESET" },
+          orderBy: { createdAt: "desc" },
+        });
+        return mail?.content;
+      },
+      expireResetLink: async (account) => {
+        const result = await prisma.verification.updateMany({
+          where: { value: account.id, identifier: { startsWith: "reset-password:" } },
+          data: { expiresAt: new Date(0) },
+        });
+        if (result.count !== 1) throw new Error("Lien de réinitialisation temporaire introuvable.");
       },
       expireEmailCode: async (account) => {
         const challenge = await prisma.verification.findFirstOrThrow({

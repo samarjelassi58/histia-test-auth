@@ -21,7 +21,7 @@ bun run dev
 
 ## Browser tests
 
-The Playwright suite covers sign-in, sign-up and two-step verification. It requires the local PostgreSQL database and application to be running with the same `.env` configuration:
+The Playwright suite covers sign-in, sign-up, two-step verification and password reset. It requires the local PostgreSQL database and application to be running with the same `.env` configuration:
 
 ```bash
 bunx playwright install chromium
@@ -63,6 +63,9 @@ English and French content is declared in `*.content.ts` files next to the pages
 |---|---|
 | `/en`, `/fr` | Start page in English or French: preview of the provided building blocks. |
 | `/en/login`, `/fr/login` | Sign-in and sign-up form. |
+| `/en/forgot-password`, `/fr/forgot-password` | Request or resend a password-reset link. |
+| `/en/reset-password`, `/fr/reset-password` | Set a new password with the token from the reset link. |
+| `/email`, `/en/email`, `/fr/email` | Bilingual preview of the password-reset email; its button is disabled. |
 | `/en/connected`, `/fr/connected` | Protected page with sign-out. |
 | `/en/code`, `/fr/code` | Helper page: codes, recovery codes and reset links of every account (see above). |
 | `/en/company-preview`, `/fr/company-preview` | Temporary preview of company cards using data from the companies endpoint. |
@@ -72,7 +75,9 @@ English and French content is declared in `*.content.ts` files next to the pages
 
 The companies endpoint returns three Doctolib examples with different statuses. The background reuses them in the eight Figma positions; these examples are not claims about the real company.
 
-Sign-up uses the email address as the required technical name. Two-step verification supports authenticator codes, email codes and one-use recovery codes. The pending challenge and email resend cooldown are kept in the current tab across reloads; the server controls code validity and expires the sign-in attempt after 10 minutes. Password reset is not implemented yet.
+Sign-up uses the email address as the required technical name. Two-step verification supports authenticator codes, email codes and one-use recovery codes. The pending challenge and email resend cooldown are kept in the current tab across reloads; the server controls code validity and expires the sign-in attempt after 10 minutes. Password-reset requests show the same confirmation for known and unknown addresses, and the resend delay is kept in the current tab across reloads. Returning to sign-in resets the request form without bypassing the delay. In this development setup, the reset link is shown on `/code`; no real email is sent.
+
+The `/email` page is a visual preview, not an actual message or a source of reset tokens. To test a reset, request a link and open the real link on `/code`.
 
 | Method | Path | Action |
 |---|---|---|

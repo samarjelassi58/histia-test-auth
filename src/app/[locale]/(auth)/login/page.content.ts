@@ -15,7 +15,6 @@ const content = {
     password: t({ fr: "Mot de passe", en: "Password" }),
     confirmation: t({ fr: "Confirmer le mot de passe", en: "Confirm password" }),
     forgot: t({ fr: "Mot de passe oublié ?", en: "Forgot password?" }),
-    forgotUnavailable: t({ fr: "Réinitialisation bientôt disponible", en: "Password reset coming soon" }),
     terms: t({ fr: "Conditions d’utilisation", en: "Terms of use" }),
     privacy: t({ fr: "Politique de confidentialité", en: "Privacy policy" }),
     showPassword: t({ fr: "Afficher le mot de passe", en: "Show password" }),

@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDictionary } from "next-intlayer";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
@@ -14,6 +15,7 @@ import { authClient } from "@/lib/auth-client";
 import dictionary from "./page.content";
 import { MfaChallenge } from "./mfa-challenge";
 import { createMfaState, type MfaState, readMfaState, saveMfaState } from "./use-mfa-challenge";
+import { clearResetConfirmation } from "../forgot-password/password-reset-storage";
 
 type FormValues = { email: string; password: string; confirmation: string };
 type Mode = "login" | "signup";
@@ -183,9 +185,9 @@ function LoginFormContent({ locale }: { locale: "fr" | "en" }) {
             />
           )}
           {mode === "login" && (
-            <span className="text-sx text-primary-200" title={content.forgotUnavailable.value}>
-              {content.forgot} <span className="sr-only">({content.forgotUnavailable})</span>
-            </span>
+            <Link href={`/${locale}/forgot-password`} onClick={clearResetConfirmation} className="text-sx text-primary-200 hover:text-white">
+              {content.forgot}
+            </Link>
           )}
           {errors.root?.message && <p role="alert" className="text-sx text-danger">{errors.root.message}</p>}
           <Button type="submit" variant="primary" alignment="center" isLoading={isSubmitting} className="mt-4 h-[50px] w-full text-s">
