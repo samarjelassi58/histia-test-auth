@@ -6,6 +6,17 @@ Stack: Next.js (App Router), Better Auth, Prisma + PostgreSQL, Tailwind. `react-
 
 For the backend API and test flows, see [API-BACKEND.md](./API-BACKEND.md) (in French).
 
+## Online demo
+
+The demo is deployed on Vercel with a dedicated Neon PostgreSQL database:
+
+- [Sign in or sign up in French](https://histia-test-auth.vercel.app/fr/login)
+- [Sign in or sign up in English](https://histia-test-auth.vercel.app/en/login)
+
+This is a public demonstration, not a production service. Use fictional information only: `/fr/code` and `/en/code` expose codes, recovery codes and reset links for all accounts. No real email is sent. The shared test accounts can be changed by other visitors.
+
+The deployment uses `DATABASE_URL`, `BETTER_AUTH_SECRET` and `BETTER_AUTH_URL` as Vercel environment variables. Its build command is `bun --bun run prisma generate && bun run build`. The Neon database was initialized with Prisma migrations and the test-account seed; `bun run db:setup` is for the local Docker database.
+
 ## Setup
 
 Requires [Bun](https://bun.sh) and Docker.
