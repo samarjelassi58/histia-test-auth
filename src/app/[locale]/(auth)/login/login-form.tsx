@@ -3,7 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useDictionary } from "next-intlayer";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { AuthCard } from "@/components/auth/auth-card";
@@ -12,14 +12,24 @@ import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { authClient } from "@/lib/auth-client";
 import dictionary from "./page.content";
+import { MfaChallenge } from "./mfa-challenge";
+import { createMfaState, type MfaState, readMfaState, saveMfaState } from "./use-mfa-challenge";
 
 type FormValues = { email: string; password: string; confirmation: string };
 type Mode = "login" | "signup";
 
+const subscribe = () => () => {};
+
 export function LoginForm({ locale }: { locale: "fr" | "en" }) {
+  const ready = useSyncExternalStore(subscribe, () => true, () => false);
+  return ready ? <LoginFormContent locale={locale} /> : null;
+}
+
+function LoginFormContent({ locale }: { locale: "fr" | "en" }) {
   const content = useDictionary(dictionary, locale);
   const router = useRouter();
   const [mode, setMode] = useState<Mode>("login");
+  const [mfa, setMfa] = useState<MfaState | null>(readMfaState);
   const schema = z.object({
     email: z.string().trim().email({ error: () => content.invalidEmail.value }),
     password: z.string().min(1, { error: () => content.requiredPassword.value }),
@@ -37,6 +47,7 @@ export function LoginForm({ locale }: { locale: "fr" | "en" }) {
     handleSubmit,
     clearErrors,
     setError,
+    reset,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -71,7 +82,16 @@ export function LoginForm({ locale }: { locale: "fr" | "en" }) {
       }
 
       if (result.data && "twoFactorRedirect" in result.data && result.data.twoFactorRedirect) {
-        setError("root", { message: content.mfaUnavailable.value });
+        const methods = "twoFactorMethods" in result.data && Array.isArray(result.data.twoFactorMethods)
+          ? result.data.twoFactorMethods.filter((method): method is "totp" | "otp" => method === "totp" || method === "otp")
+          : [];
+        if (!methods.length) {
+          setError("root", { message: content.genericError.value });
+          return;
+        }
+        const next = createMfaState(methods);
+        saveMfaState(next);
+        setMfa(next);
         return;
       }
 
@@ -85,6 +105,15 @@ export function LoginForm({ locale }: { locale: "fr" | "en" }) {
   function changeMode(next: Mode) {
     setMode(next);
     clearErrors();
+  }
+
+  if (mfa) {
+    return <MfaChallenge locale={locale} state={mfa} onChange={setMfa} onExit={(expired) => {
+      saveMfaState(null);
+      setMfa(null);
+      reset();
+      if (expired) setError("root", { message: content.mfaExpired.value });
+    }} />;
   }
 
   return (

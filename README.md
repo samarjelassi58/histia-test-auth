@@ -4,6 +4,8 @@ Starter for the front-end exercise. The back end is ready: you build the screens
 
 Stack: Next.js (App Router), Better Auth, Prisma + PostgreSQL, Tailwind. `react-hook-form` and `@tanstack/react-query` are installed.
 
+For the backend API and test flows, see [API-BACKEND.md](./API-BACKEND.md) (in French).
+
 ## Setup
 
 Requires [Bun](https://bun.sh) and Docker.
@@ -53,7 +55,7 @@ English and French content is declared in `*.content.ts` files next to the pages
 
 The companies endpoint returns three Doctolib examples with different statuses. The background reuses them in the eight Figma positions; these examples are not claims about the real company.
 
-Sign-up uses the email address as the required technical name. Two-step verification and password reset are not implemented yet; accounts requiring a second step cannot currently complete sign-in.
+Sign-up uses the email address as the required technical name. Two-step verification supports authenticator codes, email codes and one-use recovery codes. The pending challenge and email resend cooldown are kept in the current tab across reloads; the server controls code validity and expires the sign-in attempt after 10 minutes. Password reset is not implemented yet.
 
 | Method | Path | Action |
 |---|---|---|
