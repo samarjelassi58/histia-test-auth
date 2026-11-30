@@ -12,6 +12,8 @@
 
 # testing
 /coverage
+/playwright-report/
+/test-results/
 
 # next.js
 /.next/
@@ -44,3 +46,10 @@ next-env.d.ts
 
 # keep the example env file in git
 !.env.example
+
+# Intlayer
+.intlayer
+/.vscode/skills/
+
+# Personal notes
+/mon-suivi-personnel.md
