@@ -30,9 +30,9 @@ bun run test:e2e            # in another terminal
 bun run test:e2e:report     # open the HTML report
 ```
 
-Start the database with `bun run db:up` if needed; the initial database setup must already have been completed. Tests create unique temporary accounts and remove their own data afterward. They refuse a non-local `DATABASE_URL`; never run them against a production database. The tests use the real local API. To avoid waiting for expiration, they adjust only temporary test records in the database; the resend test waits the actual 30 seconds.
+Start the database with `bun run db:up` if needed; the initial database setup must already have been completed. Tests create unique temporary accounts and remove their own data afterward. They refuse a non-local `DATABASE_URL`; never run them against a production database. The tests use the real local API except for explicitly simulated server-error scenarios. To avoid waiting for expiration, they adjust only temporary test records in the database; the resend tests wait the actual 30 seconds.
 
-Each test attaches a screenshot of its final browser state to the HTML report, including successful tests. The resend test also captures the expected error before continuing to a successful sign-in. Traces are retained only when a test fails.
+Each test attaches a screenshot of its final browser state to the HTML report, including successful tests. The resend tests also capture the expected error before continuing with the new code or link. Traces are retained only when a test fails.
 
 Playwright reports, screenshots and traces are ignored by Git and can contain test credentials or codes. Keep them private.
 
